@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body class="jobseeker-page">
+
+    <!-- Welcome Section -->
+    <div class="jobseeker-header">
+
+        <div class="welcome-content">
+
+            <h3 style="margin:0; text-align:left;">
+                Welcome, {{ job.username }}!
+            </h3>
+
+            <small>
+                Explore live job alerts and track your career opportunities
+            </small>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-links">
+
+            <a href="#" class="btn-nav">
+                SAVED JOBS
+            </a>
+
+            <a href="#" class="btn-nav">
+                MY APPLICATIONS
+            </a>
+
+            <a href="{% url 'signout' %}" class="btn-nav logout-btn">
+                LOG OUT
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Search & Filter Section -->
+    <div class="search-filter-card">
+
+        <form action="" method="get">
+
+            <h4 style="margin-top:0; margin-bottom:14px;">
+                Search & Filter Job Notifications
+            </h4>
+
+            <div class="form-grid">
+
+                <!-- Search Title -->
+                <div>
+                    <label for="q">Search Title / Company:</label>
+
+                    <input
+                        type="text"
+                        id="q"
+                        name="q"
+                        value="{{ q|default:'' }}"
+                        placeholder="e.g. Python, Django, Programmer...">
+                </div>
+
+
+                <!-- Location -->
+                <div>
+                    <label for="location">Location:</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{{ location|default:'' }}"
+                        placeholder="e.g. Bangalore, Remote, Pune...">
+                </div>
+
+
+                <!-- Skills -->
+                <div>
+                    <label for="skills">Required Skills:</label>
+
+                    <input
+                        type="text"
+                        id="skills"
+                        name="skills"
+                        value="{{ skills|default:'' }}"
+                        placeholder="e.g. Django, SQL, React...">
+                </div>
+
+
+                <!-- Experience -->
+                <div>
+                    <label for="experience">Experience:</label>
+
+                    <input
+                        type="text"
+                        id="experience"
+                        name="experience"
+                        value="{{ experience|default:'' }}"
+                        placeholder="e.g. 0-2 years, 3+ years...">
+                </div>
+
+
+                <!-- Employment Type -->
+                <div class="form-group-full">
+
+                    <label for="employment_type">
+                        Employment Type:
+                    </label>
+
+                    <select id="employment_type" name="employment_type">
+
+                        <option value=""
+                            {% if not employment_type %}selected{% endif %}>
+                            All Employment Types
+                        </option>
+
+                        <option value="Full-Time"
+                            {% if employment_type == 'Full-Time' %}selected{% endif %}>
+                            Full-Time
+                        </option>
+
+                        <option value="Part-Time"
+                            {% if employment_type == 'Part-Time' %}selected{% endif %}>
+                            Part-Time
+                        </option>
+
+                        <option value="Internship"
+                            {% if employment_type == 'Internship' %}selected{% endif %}>
+                            Internship
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div style="display:flex; gap:10px; margin-top:18px;">
+
+                <button type="submit">
+                    Search Jobs
+                </button>
+
+                {% if q or location or skills or experience or employment_type %}
+
+                    <a href="" class="btn"
+                       style="background:#94a3b8; border-color:#64748b;">
+                        Clear Filters
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Latest Job Notifications -->
+    <div class="manage-table">
+
+        <h3>
+            Latest Job Notifications ({{ jobList|length }})
+        </h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Job Title & Company</th>
+                    <th>Logo</th>
+                    <th>Role & Skills</th>
+                    <th>Location & Type</th>
+                    <th>Experience & Openings</th>
+                    <th>Salary Package</th>
+                    <th>Deadline & Status</th>
+                    <th>Operations</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for job in jobList %}
+
+                <tr>
+
+                    <!-- Job Title & Company -->
+                    <td>
+                        <strong>{{ job.job_title }}</strong>
+                        <br>
+                        <span>{{ job.company_name }}</span>
+                    </td>
+
+
+                    <!-- Company Logo -->
+                    <td>
+
+                        {% if job.company_logo %}
+
+                            <img
+                                src="{{ job.company_logo }}"
+                                class="logo-thumb"
+                                alt="{{ job.company_name }} Logo">
+
+                        {% else %}
+
+                            No Logo
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Role & Skills -->
+                    <td>
+                        <strong>{{ job.job_role }}</strong>
+                        <br>
+
+                        <small>
+                            Skills: {{ job.required_skills|truncatechars:45 }}
+                        </small>
+                    </td>
+
+
+                    <!-- Location & Type -->
+                    <td>
+                        {{ job.job_location }}
+                        <br>
+                        <span>{{ job.employment_type }}</span>
+                    </td>
+
+
+                    <!-- Experience & Openings -->
+                    <td>
+                        {{ job.experience_required }}
+                        <br>
+
+                        <small>
+                            {{ job.number_of_openings }}
+                            opening{{ job.number_of_openings|pluralize }}
+                        </small>
+                    </td>
+
+
+                    <!-- Salary -->
+                    <td>
+                        <strong>{{ job.salary_package }}</strong>
+                    </td>
+
+
+                    <!-- Deadline & Status -->
+                    <td>
+                        <small>
+                            {{ job.application_deadline|default:"Ongoing" }}
+                        </small>
+
+                        <br>
+
+                        <span>{{ job.job_status }}</span>
+                    </td>
+
+
+                    <!-- Operations -->
+                    <td>
+                        <!-- Add Save / Apply buttons here later -->
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" style="text-align:center;">
+                        No job notifications available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

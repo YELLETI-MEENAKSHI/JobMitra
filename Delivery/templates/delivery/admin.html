@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home Page</title>
+</head>
+<body>
+    <p> Jobify / Administration....</p>
+    <br> </br>
+    <h1> Hiring Dashboard</h1>
+    <br> </br>
+    <p>Welcome, <strong>[Username]</strong>! Manage hiring drives, job notifications, and the application process.</p>
+    <br> </br>
+    <a href="{% url 'open_add_job' %}">Post a New Job</a> <br> </br>
+    <a href="{% url 'show_job' %}">Show all Jobs</a> <br> </br>
+    <a href="#">View Candidate Applications</a> <br> </br>
+    <br> </br>
+    <br> </br>
+    <a href="{% url 'signout' %}">Logout</a>
+</body>
+</html>
+
